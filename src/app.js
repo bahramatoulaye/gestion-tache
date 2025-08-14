@@ -3,10 +3,13 @@ const mongoose = require('mongoose');
 const authRoutes = require('./routes/auth');
 const tacheRoutes = require('./routes/tache');
 const utilisateurRoutes = require('./routes/utilisateur');
-
+const gestionErreur = require('./middleware/gestionErreur');
 const app = express();
 app.use(express.json());
 
+
+// Middleware pour gérer les erreurs:
+app.use(gestionErreur);
 // Connexion à MongoDB
 mongoose.connect('mongodb://localhost:27017/gestion-taches', {
   useUnifiedTopology: true

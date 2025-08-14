@@ -5,6 +5,7 @@ const authRoutes = require('./routes/auth');
 const tacheRoutes = require('./routes/tache');
 const utilisateurRoutes = require('./routes/utilisateur');
 const gestionErreur = require('./middleware/gestionErreur');
+const PORT = process.env.PORT || 3000;
 const app = express();
 app.use(express.json());
 
@@ -23,4 +24,4 @@ app.use('/taches', tacheRoutes);
 app.use('/utilisateurs', utilisateurRoutes);
 
 
-app.listen(process.env.PORT, () => console.log('Serveur sur 3000'));
+app.listen(PORT, () => console.log(`Serveur sur ${PORT}`));

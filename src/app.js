@@ -9,7 +9,6 @@ app.use(express.json());
 
 // Connexion à MongoDB
 mongoose.connect('mongodb://localhost:27017/gestion-taches', {
-  useNewUrlParser: true,
   useUnifiedTopology: true
 })
 .then(() => console.log('Connecté à MongoDB'))

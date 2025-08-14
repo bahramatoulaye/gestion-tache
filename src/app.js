@@ -1,3 +1,4 @@
+require('dotenv').config();
 const express = require('express');
 const mongoose = require('mongoose');
 const authRoutes = require('./routes/auth');
@@ -21,4 +22,5 @@ app.use('/auth', authRoutes);
 app.use('/taches', tacheRoutes);
 app.use('/utilisateurs', utilisateurRoutes);
 
-app.listen(3000, () => console.log('Serveur sur 3000'));
+
+app.listen(process.env.PORT, () => console.log('Serveur sur 3000'));
